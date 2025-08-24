@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My DOGS App</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; }
+        .balance { color: green; font-size: 20px; }
+        .button { padding: 10px 20px; background: #1e90ff; color: white; border: none; }
+    </style>
+</head>
+<body>
+    <h1>Welcome [toushif56]</h1>
+    <p>Balance: <span class="balance" id="balance">0 DOGS</span></p>
+    <button class="button" onclick="watchAd()">Watch Ad (50 DOGS)</button>
+    <button class="button" onclick="withdraw()">Withdraw (2000 DOGS)</button>
+    <p id="status"></p>
+    <script>
+        let balance = 0;
+        function watchAd() {
+            balance += 50;
+            document.getElementById("balance").innerText = balance + " DOGS";
+            document.getElementById("status").innerText = "Ad watched! Balance updated.";
+        }
+        function withdraw() {
+            if (balance >= 2000) {
+                document.getElementById("status").innerText = "Withdrawal request sent (Pending)";
+                balance -= 2000;
+                document.getElementById("balance").innerText = balance + " DOGS";
+            } else {
+                document.getElementById("status").innerText = "Need 2000 DOGS to withdraw!";
+            }
+        }
+    </script>
+</body>
+</html>
